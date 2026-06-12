@@ -10,6 +10,7 @@ fi
 repo_root="$(cd "$(dirname "$0")" && pwd)"
 source_dir="$repo_root/$workflow"
 install_root="$HOME/Library/Application Support/Alfred/Alfred.alfredpreferences/workflows"
+backup_root="$HOME/Library/Application Support/Alfred/WorkflowBackups"
 target_dir="$install_root/user.workflow.$workflow"
 
 if [[ ! -d "$source_dir" ]]; then
@@ -18,9 +19,10 @@ if [[ ! -d "$source_dir" ]]; then
 fi
 
 mkdir -p "$install_root"
+mkdir -p "$backup_root"
 
 if [[ -d "$target_dir" ]]; then
-  backup_dir="$target_dir.bak-$(date +%Y%m%d%H%M%S)"
+  backup_dir="$backup_root/user.workflow.$workflow.bak-$(date +%Y%m%d%H%M%S)"
   cp -R "$target_dir" "$backup_dir"
   echo "Backed up existing workflow to: $backup_dir"
 fi

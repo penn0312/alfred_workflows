@@ -25,7 +25,7 @@
 	<key>createdby</key>
 	<string>Codex</string>
 	<key>description</key>
-	<string>Fast Chinese/English translation through OpenAI.</string>
+	<string>Fast Chinese/English translation through Xiaomi MiMo.</string>
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
@@ -92,7 +92,7 @@
 		</dict>
 	</array>
 	<key>readme</key>
-	<string>Use `tr hello world` or `tr 你好`. Set OPENAI_API_KEY in workflow environment variables. Optional: OPENAI_MODEL, default gpt-5-nano.</string>
+	<string>Use `tr hello world` or `tr 你好`. Set MIMO_API_KEY in workflow environment variables. Optional: MIMO_MODEL, default mimo-v2-flash.</string>
 	<key>uidata</key>
 	<dict>
 		<key>4B0F2875-9A54-41DE-9E0C-F7A5899DC371</key>
@@ -112,14 +112,14 @@
 	</dict>
 	<key>variables</key>
 	<dict>
-		<key>OPENAI_API_KEY</key>
+		<key>MIMO_API_KEY</key>
 		<string></string>
-		<key>OPENAI_MODEL</key>
-		<string>gpt-5-nano</string>
+		<key>MIMO_MODEL</key>
+		<string>mimo-v2-flash</string>
 	</dict>
 	<key>version</key>
 	<string>1.0.0</string>
 	<key>webaddress</key>
-	<string>https://platform.openai.com/docs/api-reference/responses</string>
+	<string>https://platform.xiaomimimo.com/docs/zh-CN/quick-start/first-api-call</string>
 </dict>
 </plist>

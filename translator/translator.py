@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 
-RESPONSES_URL = "https://api.openai.com/v1/responses"
-DEFAULT_MODEL = "gpt-5-nano"
+CHAT_COMPLETIONS_URL = "https://api.xiaomimimo.com/v1/chat/completions"
+DEFAULT_MODEL = "mimo-v2-flash"
 DEFAULT_MAX_OUTPUT_TOKENS = 160
 DEFAULT_TIMEOUT_SECONDS = 8
 MAX_INPUT_CHARS = 4000
@@ -49,14 +49,20 @@ def build_request_payload(
     target_language = detect_target_language(text)
     return {
         "model": model,
-        "instructions": (
-            "Translate the user text. "
-            f"Target language: {target_language}. "
-            "Use concise, natural wording. "
-            "Return only the translation. No quotes. No explanation."
-        ),
-        "input": text,
-        "max_output_tokens": max_output_tokens,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "Translate the user text. "
+                    f"Target language: {target_language}. "
+                    "Use concise, natural wording. "
+                    "Return only the translation. No quotes. No explanation."
+                ),
+            },
+            {"role": "user", "content": text},
+        ],
+        "max_tokens": max_output_tokens,
+        "temperature": 0,
     }
 
 
@@ -82,9 +88,9 @@ def translate_text(
     payload = build_request_payload(trimmed, model=model, max_output_tokens=max_output_tokens)
     client = http_client or HTTPClient()
     body = client.post_json(
-        RESPONSES_URL,
+        CHAT_COMPLETIONS_URL,
         headers={
-            "Authorization": f"Bearer {api_key}",
+            "api-key": api_key,
             "Content-Type": "application/json",
         },
         payload=payload,
@@ -92,7 +98,7 @@ def translate_text(
     )
     translation = extract_output_text(body).strip()
     if not translation:
-        raise RuntimeError("OpenAI returned an empty translation")
+        raise RuntimeError("Mimo returned an empty translation")
 
     if cache_dir is not None:
         _write_cache(cache_dir, key, translation)
@@ -112,8 +118,8 @@ def build_items(
     if not api_key:
         return [
             _invalid_item(
-                "Missing OPENAI_API_KEY",
-                "Set OPENAI_API_KEY in the workflow environment variables.",
+                "Missing MIMO_API_KEY",
+                "Set MIMO_API_KEY in the workflow environment variables.",
             )
         ]
 
@@ -132,11 +138,11 @@ def build_items(
             cache_dir=cache_dir,
         )
     except urllib.error.HTTPError as exc:
-        return [_invalid_item("OpenAI request failed", f"HTTP {exc.code}: {exc.reason}")]
+        return [_invalid_item("Mimo request failed", f"HTTP {exc.code}: {exc.reason}")]
     except Exception as exc:
         return [_invalid_item("Translation failed", str(exc))]
 
-    source = "cache" if result.from_cache else "OpenAI"
+    source = "cache" if result.from_cache else "Mimo"
     return [
         {
             "title": result.translation,
@@ -150,6 +156,13 @@ def build_items(
 
 
 def extract_output_text(body: Dict[str, Any]) -> str:
+    choices = body.get("choices")
+    if isinstance(choices, list) and choices:
+        message = choices[0].get("message", {})
+        content = message.get("content")
+        if isinstance(content, str):
+            return content
+
     if isinstance(body.get("output_text"), str):
         return body["output_text"]
 

@@ -8,7 +8,7 @@ Source code for personal Alfred workflows.
   conversion.
 - `ip-address`: Alfred keyword `ip` for local and external IPv4/IPv6 addresses.
 - `translator`: Alfred keyword `tr` for short Chinese/English translation
-  through OpenAI. Requires `OPENAI_API_KEY` in Alfred workflow environment
+  through Xiaomi MiMo. Requires `MIMO_API_KEY` in Alfred workflow environment
   variables.
 
 ## Development
@@ -54,6 +54,8 @@ From the repository root:
 ./install.sh translator
 ```
 
-Translator uses the OpenAI Responses API. Set `OPENAI_API_KEY` in Alfred's
-workflow environment variables before use. Optional: set `OPENAI_MODEL`;
-default is `gpt-5-nano`.
+Translator uses Xiaomi MiMo's OpenAI-compatible Chat Completions API. Set
+`MIMO_API_KEY` in Alfred's workflow environment variables before use. Optional:
+set `MIMO_MODEL`; default is `mimo-v2-flash`. The MiMo docs currently note that
+`mimo-v2-flash` will be migrated to V2.5 on 2026-06-18 and retired on
+2026-06-30, so revisit the default model around those dates.

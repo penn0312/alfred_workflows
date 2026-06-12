@@ -7,6 +7,9 @@ Source code for personal Alfred workflows.
 - `timestamp-converter`: Alfred keyword `ts` for Unix timestamp and date/time
   conversion.
 - `ip-address`: Alfred keyword `ip` for local and external IPv4/IPv6 addresses.
+- `translator`: Alfred keyword `tr` for short Chinese/English translation
+  through OpenAI. Requires `OPENAI_API_KEY` in Alfred workflow environment
+  variables.
 
 ## Development
 
@@ -15,6 +18,9 @@ Run the timestamp converter tests:
 ```bash
 cd timestamp-converter
 PYTHONPATH=. python3 -m unittest discover -s tests -v
+
+cd ../translator
+PYTHONPATH=. python3 -m unittest discover -s tests -v
 ```
 
 Validate the workflow metadata:
@@ -22,6 +28,7 @@ Validate the workflow metadata:
 ```bash
 plutil -lint timestamp-converter/workflow/info.plist
 plutil -lint ip-address/workflow/info.plist
+plutil -lint translator/workflow/info.plist
 ```
 
 Validate Script Filter output:
@@ -32,6 +39,9 @@ cd timestamp-converter
 
 cd ../ip-address
 ./script_filter.py | python3 -m json.tool
+
+cd ../translator
+./script_filter.py hello | python3 -m json.tool
 ```
 
 ## Install
@@ -41,4 +51,9 @@ From the repository root:
 ```bash
 ./install.sh timestamp-converter
 ./install.sh ip-address
+./install.sh translator
 ```
+
+Translator uses the OpenAI Responses API. Set `OPENAI_API_KEY` in Alfred's
+workflow environment variables before use. Optional: set `OPENAI_MODEL`;
+default is `gpt-5-nano`.

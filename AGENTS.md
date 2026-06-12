@@ -67,3 +67,10 @@ ts 2026-06-12 10:30
 ```
 
 It converts between Unix timestamps, local date/time strings, ISO 8601, and UTC.
+
+## Translator
+
+`translator` provides the `tr` keyword and calls OpenAI's Responses API.
+Keep API keys in Alfred workflow environment variables, not in git. Keep the
+translation prompt short, return only the translation, and preserve the output
+token limit so Alfred stays responsive.

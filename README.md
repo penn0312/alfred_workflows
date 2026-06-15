@@ -10,6 +10,8 @@ Source code for personal Alfred workflows.
 - `translator`: Alfred keyword `tr` for short Chinese/English translation
   through Xiaomi MiMo. Requires `MIMO_API_KEY` in Alfred workflow environment
   variables.
+- `open-with-vscode`: Alfred keyword `code` for opening files or folders in
+  Visual Studio Code.
 
 ## Development
 
@@ -21,6 +23,9 @@ PYTHONPATH=. python3 -m unittest discover -s tests -v
 
 cd ../translator
 PYTHONPATH=. python3 -m unittest discover -s tests -v
+
+cd ../open-with-vscode
+PYTHONPATH=. python3 -m unittest discover -s tests -v
 ```
 
 Validate the workflow metadata:
@@ -29,6 +34,7 @@ Validate the workflow metadata:
 plutil -lint timestamp-converter/workflow/info.plist
 plutil -lint ip-address/workflow/info.plist
 plutil -lint translator/workflow/info.plist
+plutil -lint open-with-vscode/workflow/info.plist
 ```
 
 Validate Script Filter output:
@@ -42,6 +48,9 @@ cd ../ip-address
 
 cd ../translator
 ./script_filter.py hello | python3 -m json.tool
+
+cd ../open-with-vscode
+./script_filter.py config | python3 -m json.tool
 ```
 
 ## Install
@@ -52,6 +61,7 @@ From the repository root:
 ./install.sh timestamp-converter
 ./install.sh ip-address
 ./install.sh translator
+./install.sh open-with-vscode
 ```
 
 Translator uses Xiaomi MiMo's OpenAI-compatible Chat Completions API. Set

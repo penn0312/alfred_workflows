@@ -7,6 +7,11 @@ if [[ -z "$workflow" ]]; then
   exit 64
 fi
 
+if [[ ! "$workflow" =~ ^[A-Za-z0-9._-]+$ ]]; then
+  echo "Invalid workflow directory name: $workflow" >&2
+  exit 64
+fi
+
 repo_root="$(cd "$(dirname "$0")" && pwd)"
 source_dir="$repo_root/$workflow"
 install_root="$HOME/Library/Application Support/Alfred/Alfred.alfredpreferences/workflows"
@@ -45,5 +50,7 @@ if [[ -f "$source_dir/workflow/icon.png" ]]; then
   cp "$source_dir/workflow/icon.png" "$target_dir/icon.png"
 fi
 
-chmod +x "$target_dir/script_filter.py"
+if [[ -f "$target_dir/script_filter.py" ]]; then
+  chmod +x "$target_dir/script_filter.py"
+fi
 echo "Installed $workflow to: $target_dir"

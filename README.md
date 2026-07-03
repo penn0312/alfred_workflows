@@ -66,6 +66,4 @@ From the repository root:
 
 Translator uses Xiaomi MiMo's OpenAI-compatible Chat Completions API. Set
 `MIMO_API_KEY` in Alfred's workflow environment variables before use. Optional:
-set `MIMO_MODEL`; default is `mimo-v2-flash`. The MiMo docs currently note that
-`mimo-v2-flash` will be migrated to V2.5 on 2026-06-18 and retired on
-2026-06-30, so revisit the default model around those dates.
+set `MIMO_MODEL`; default is `mimo-v2.5`.

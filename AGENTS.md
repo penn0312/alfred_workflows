@@ -18,7 +18,7 @@ to one installed workflow under:
 
 - `timestamp-converter`: keyword `ts`; no external services.
 - `ip-address`: keyword `ip`; reads `/sbin/ifconfig` and calls `/usr/bin/curl`; Alfred variable `service` defaults to `https://icanhazip.com`.
-- `translator`: keyword `tr`; calls Xiaomi MiMo chat completions; keep `MIMO_API_KEY` in Alfred workflow variables, not git. `MIMO_MODEL` defaults to `mimo-v2-flash`; code also accepts `OPENAI_API_KEY` and `OPENAI_MODEL` fallbacks.
+- `translator`: keyword `tr`; calls Xiaomi MiMo chat completions; keep `MIMO_API_KEY` in Alfred workflow variables, not git. `MIMO_MODEL` defaults to `mimo-v2.5`; code also accepts `OPENAI_API_KEY` and `OPENAI_MODEL` fallbacks.
 - `open-with-vscode`: keyword `code` plus file action; depends on Finder AppleScript permissions and `/Applications/Visual Studio Code.app`.
 
 ## Commands

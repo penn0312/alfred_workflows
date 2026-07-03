@@ -92,7 +92,7 @@
 		</dict>
 	</array>
 	<key>readme</key>
-	<string>Use `tr hello world` or `tr 你好`. Set MIMO_API_KEY in workflow environment variables. Optional: MIMO_MODEL, default mimo-v2-flash.</string>
+	<string>Use `tr hello world` or `tr 你好`. Set MIMO_API_KEY in workflow environment variables. Optional: MIMO_MODEL, default mimo-v2.5.</string>
 	<key>uidata</key>
 	<dict>
 		<key>4B0F2875-9A54-41DE-9E0C-F7A5899DC371</key>
@@ -115,7 +115,7 @@
 		<key>MIMO_API_KEY</key>
 		<string></string>
 		<key>MIMO_MODEL</key>
-		<string>mimo-v2-flash</string>
+		<string>mimo-v2.5</string>
 	</dict>
 	<key>version</key>
 	<string>1.0.0</string>

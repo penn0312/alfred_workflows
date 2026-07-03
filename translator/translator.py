@@ -11,7 +11,7 @@ from typing import Any, Dict, Optional
 
 
 CHAT_COMPLETIONS_URL = "https://api.xiaomimimo.com/v1/chat/completions"
-DEFAULT_MODEL = "mimo-v2-flash"
+DEFAULT_MODEL = "mimo-v2.5"
 DEFAULT_MAX_OUTPUT_TOKENS = 160
 DEFAULT_TIMEOUT_SECONDS = 8
 MAX_INPUT_CHARS = 4000

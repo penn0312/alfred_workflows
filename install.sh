@@ -46,6 +46,28 @@ else
   exit 65
 fi
 
+if [[ -n "${backup_dir:-}" && -f "$backup_dir/info.plist" ]]; then
+  python3 - "$backup_dir/info.plist" "$target_dir/info.plist" <<'PY'
+import plistlib
+import sys
+
+backup_path, target_path = sys.argv[1:]
+with open(backup_path, "rb") as file:
+    backup = plistlib.load(file)
+with open(target_path, "rb") as file:
+    target = plistlib.load(file)
+
+backup_variables = backup.get("variables", {})
+target_variables = target.setdefault("variables", {})
+for name, value in backup_variables.items():
+    if name not in target_variables or target_variables[name] == "":
+        target_variables[name] = value
+
+with open(target_path, "wb") as file:
+    plistlib.dump(target, file)
+PY
+fi
+
 if [[ -f "$source_dir/workflow/icon.png" ]]; then
   cp "$source_dir/workflow/icon.png" "$target_dir/icon.png"
 fi
